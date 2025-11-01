@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: AWS Self-Defending Security Automation
+
+Resources:
+  SecurityAutomationLambda:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: security-automation-lambda
+      Handler: security_automation.handler
+      Runtime: python3.9
+      CodeUri: lambda/
+      Timeout: 60
+      Environment:
+        Variables:
+          SNS_TOPIC_ARN: !Ref SecurityAlertTopic
+          QUARANTINE_SG: sg-xxxxxxxx
+          ALLOWED_SECRET_USERS: user1,user2
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Statement:
+            - Effect: Allow
+              Action:
+                - ec2:DescribeInstances
+                - ec2:ModifyInstanceAttribute
+                - ec2:CreateTags
+                - secretsmanager:RotateSecret
+                - sns:Publish
+              Resource: "*"
+
+  SecurityAlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: security-alerts

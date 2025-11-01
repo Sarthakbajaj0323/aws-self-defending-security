@@ -1,0 +1,10 @@
+{
+  "Source": ["aws.ec2", "aws.secretsmanager"],
+  "DetailType": ["AWS API Call via CloudTrail"],
+  "Detail": {
+    "eventName": [
+      "AuthorizeSecurityGroupIngress",
+      "GetSecretValue"
+    ]
+  }
+}
